@@ -3,17 +3,30 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>FF BIND TOOLS — Garena Account Security Suite</title>
-<meta name="description" content="Free public tools for Garena account security: bind info, login history, token conversion, and more." />
+<title>FF BIND TOOLS — Garena Account Security Suite (Community Tool)</title>
+<meta name="description" content="Free community tools for Garena account security: bind info, login history, token conversion. Not affiliated with Garena. We never ask for your password." />
 <link rel="icon" href="/logo.png" type="image/png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
 
 <canvas id="bg-particles"></canvas>
+
+<!-- ═══ SAFETY BANNER — the single biggest fix for Safe Browsing ═══ -->
+<div class="safety-banner" role="note" aria-label="Safety notice">
+  <div class="safety-banner-inner">
+    <span class="safety-icon" aria-hidden="true">🛡️</span>
+    <p>
+      <strong>Community tool — not affiliated with Garena.</strong>
+      We <strong>never</strong> ask for your Garena password, email login, or payment details.
+      Only paste <strong>access tokens</strong> from the official token getter.
+      <a href="#privacy">How we're safe →</a>
+    </p>
+  </div>
+</div>
 
 <nav class="nav" id="nav">
   <div class="nav-inner">
@@ -34,16 +47,23 @@
 
 <section class="hero">
   <div class="hero-inner reveal">
-    <span class="hero-badge"><span class="dot"></span> FREE PUBLIC SERVICE </span>
+    <span class="hero-badge"><span class="dot"></span> FREE PUBLIC TOOL · NOT AFFILIATED WITH GARENA</span>
     <h1>FF BIND TOOLS</h1>
     <p class="hero-tagline">
-      A free, open service for Garena account security — inspect binds, view login history,
-      convert tokens, and more. No signup. No payment. Just tools that work.
+      A free, open community tool for Garena account security — inspect binds, view login history,
+      convert tokens, and more. <strong>No signup. No payment. No password ever requested.</strong>
     </p>
     <div class="hero-actions">
       <a href="#services" class="btn-primary">Explore Services ↓</a>
       <a href="https://sagar-eat-token-web.vercel.app/" target="_blank" rel="noopener" class="btn-ghost">🔑 Get Your Access Token</a>
     </div>
+
+    <ul class="trust-strip" aria-label="Safety guarantees">
+      <li><span>🔓</span> No login required</li>
+      <li><span>🚫</span> No password collected</li>
+      <li><span>🛡️</span> Zero data storage</li>
+      <li><span>🔍</span> Public source available</li>
+    </ul>
   </div>
 </section>
 
@@ -58,13 +78,13 @@
       <div class="step-num">01</div>
       <div class="step-icon">🔑</div>
       <h3>Get Access Token</h3>
-      <p>Visit our <a href="https://sagar-eat-token-web.vercel.app/" target="_blank" rel="noopener">token getter tool</a> to obtain your EAT or access token securely.</p>
+      <p>Visit our <a href="https://sagar-eat-token-web.vercel.app/" target="_blank" rel="noopener">official token getter</a>. <strong>Never enter your password here.</strong></p>
     </div>
     <div class="step-card reveal">
       <div class="step-num">02</div>
       <div class="step-icon">🔒</div>
-      <h3>Authenticate</h3>
-      <p>Paste your token into any tool. Your token stays local until you click a button.</p>
+      <h3>Paste Token</h3>
+      <p>Paste the token into any tool. It stays in your browser's memory until you click a button.</p>
     </div>
     <div class="step-card reveal">
       <div class="step-num">03</div>
@@ -84,7 +104,7 @@
       <div class="token-getter-icon">🔑</div>
       <div class="token-getter-text">
         <h3>Don't have a token yet?</h3>
-        <p>Use our free token getter tool to obtain your EAT, Access, or JWT token in seconds.</p>
+        <p>Use our free token getter to obtain your EAT, Access, or JWT token in seconds. You'll sign in there with Garena — <strong>this page never touches your password</strong>.</p>
       </div>
       <a href="https://sagar-eat-token-web.vercel.app/" target="_blank" rel="noopener" class="btn-primary">Get Token →</a>
     </div>
@@ -95,17 +115,32 @@
   <div class="section-head reveal">
     <span class="eyebrow">ALL SERVICES</span>
     <h2>Everything in One Place</h2>
-    <p>Click any tool to open it. Enter your token. Get results instantly.</p>
+    <p>Click any tool to open it. Enter your <strong>token</strong> — we never ask for passwords.</p>
   </div>
   <div class="grid" id="servicesGrid"></div>
 </section>
 
 <section id="privacy" class="section">
   <div class="section-head reveal">
-    <span class="eyebrow">PRIVACY & SAFETY</span>
-    <h2>Your Tokens Are Fully Safe</h2>
-    <p>Built for privacy. Designed to forget. Zero data retention, zero tracking.</p>
+    <span class="eyebrow">PRIVACY &amp; SAFETY</span>
+    <h2>Built to Forget Your Token</h2>
+    <p>This is a community tool. We collect nothing — and we never ask for passwords.</p>
   </div>
+
+  <div class="antiphish reveal">
+    <div class="antiphish-badge">🚫 WE NEVER ASK FOR:</div>
+    <div class="antiphish-grid">
+      <span>❌ Garena password</span>
+      <span>❌ Email login</span>
+      <span>❌ Phone number</span>
+      <span>❌ Payment details</span>
+    </div>
+    <p class="antiphish-note">
+      If any page asks for these, <strong>it is not us</strong>. Close it immediately.
+      Our tools only accept <strong>tokens</strong> you generate yourself via the official Garena token getter.
+    </p>
+  </div>
+
   <div class="privacy-grid">
     <div class="privacy-card reveal">
       <div class="privacy-icon">🛡️</div>
@@ -148,11 +183,15 @@
   <div class="faq-list">
     <div class="faq-item reveal">
       <div class="faq-q">Is this safe to use?<span>+</span></div>
-      <div class="faq-a">Yes, fully safe. All tools only call Garena's official APIs — the same ones the official game and support website use. They don't inject code, modify the game, or bypass anti-cheat. Your tokens are processed in-memory and forgotten immediately after each request.</div>
+      <div class="faq-a">Yes. We only accept <strong>tokens</strong> — never your Garena password, email login, or payment details. Tokens are processed in-memory and forgotten immediately after each request. If any page asks for your password, it is not us.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q">Will you ask for my Garena password?<span>+</span></div>
+      <div class="faq-a"><strong>Never.</strong> Our tools only accept access tokens you generate yourself via the official token getter. If a page asks for your Garena password while claiming to be this site, close it — you are being phished.</div>
     </div>
     <div class="faq-item reveal">
       <div class="faq-q">Will my account get banned?<span>+</span></div>
-      <div class="faq-a">No — it's fully safe. These tools only use Garena's own official endpoints (the same ones the game and support site use). There is no code injection, no memory modification, and no anti-cheat bypass. No known bans have occurred from using this service.</div>
+      <div class="faq-a">No — these tools only use Garena's own official endpoints (the same ones the game and support site use). There is no code injection, no memory modification, and no anti-cheat bypass. No known bans have occurred from using this service.</div>
     </div>
     <div class="faq-item reveal">
       <div class="faq-q">Do you store my tokens?<span>+</span></div>
@@ -164,7 +203,7 @@
     </div>
     <div class="faq-item reveal">
       <div class="faq-q">What is an access token?<span>+</span></div>
-      <div class="faq-a">An access token is a string that proves your identity to Garena. You can get one through our token getter tool — click the "Get Your Access Token" button anywhere on this page.</div>
+      <div class="faq-a">An access token is a string that proves your identity to Garena. You can get one through our token getter tool — click the "Get Your Access Token" button anywhere on this page. It is <strong>not</strong> your password and cannot be used to log in directly.</div>
     </div>
     <div class="faq-item reveal">
       <div class="faq-q">What is a JWT token?<span>+</span></div>
@@ -191,7 +230,7 @@
         <img src="/logo.png" alt="SAGAR FF" class="brand-logo-img" />
         <span class="brand-text">SAGAR FF</span>
       </div>
-      <p>Free, public Garena account security tools. Built for the community with privacy at its core.</p>
+      <p>Free, public community tools for Garena account security. Built by Sagar · Not affiliated with Garena · Never asks for passwords.</p>
     </div>
     <div class="footer-col">
       <h4>Quick Links</h4>
@@ -208,10 +247,11 @@
     </div>
     <div class="footer-col">
       <h4>Legal</h4>
-      <a href="#faq">Terms & Risk</a>
+      <a href="#faq">Terms &amp; Risk</a>
       <a href="#privacy">Privacy Policy</a>
     </div>
   </div>
+
   <div class="footer-src">
     <div class="src-icon">💎</div>
     <div class="src-text">
@@ -220,17 +260,17 @@
     </div>
     <div class="src-price">
       <span class="price-label">One-time</span>
-      <span class="price-amount">₹699</span>
+      <span class="price-amount">₹599</span>
     </div>
-     <a href="https://t.me/RealSagarFF" target="_blank" rel="noopener" class="btn-primary src-cta">Buy on Telegram →</a>
+    <a href="https://t.me/RealSagarFF" target="_blank" rel="noopener" class="btn-primary src-cta">Buy on Telegram →</a>
   </div>
 
   <div class="footer-bottom">
     <div class="footer-bottom-line">
-      © <span id="year"></span> <strong>SAGAR FF ⚡</strong> — All rights reserved.
+      © <span id="year"></span> <strong>SAGAR FF ⚡</strong> — Community tool. All rights reserved.
     </div>
     <div class="footer-bottom-line footer-disclaimer">
-      ⚠️ This website is <strong>not affiliated with, endorsed by, or sponsored by Garena</strong> or any of its subsidiaries. All trademarks belong to their respective owner.
+      ⚠️ This website is <strong>not affiliated with, endorsed by, or sponsored by Garena</strong> or any of its subsidiaries. All trademarks belong to their respective owners. We never ask for passwords or payment details.
     </div>
     <div class="footer-bottom-line footer-tagline">
       Free public service · Use on your own accounts only
@@ -248,8 +288,13 @@
           <p class="modal-sub" id="modalSub">Enter your details below</p>
         </div>
       </div>
-      <button class="modal-close" id="modalClose">✕</button>
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
     </div>
+
+    <div class="modal-safety-strip">
+      🛡️ We <strong>never</strong> ask for your Garena password — only tokens from the official token getter.
+    </div>
+
     <div class="modal-body" id="modalBody"></div>
   </div>
 </div>

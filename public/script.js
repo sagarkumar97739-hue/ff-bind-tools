@@ -124,14 +124,21 @@ async function callApi(action, payload) {
 }
 
 // ═══════════ UI HELPERS ═══════════
-function field(id, label, type = 'text', placeholder = '') {
-  return `<div class="field"><label>${label}</label><input id="${id}" type="${type}" placeholder="${placeholder}" autocomplete="off" /></div>`;
+function field(id, label, type = 'text', placeholder = '', helper = '') {
+  const isToken = (id === 'token' || id === 'eat');
+  const cls = isToken ? ' class="token-input"' : '';
+  const helperHtml = helper ? `<div class="field-helper">${helper}</div>` : '';
+  return `<div class="field">
+    <label>${label}</label>
+    <input id="${id}" type="${type}"${cls} placeholder="${placeholder}" autocomplete="off" spellcheck="false" />
+    ${helperHtml}
+  </div>`;
 }
+
 function submitBtn(text = 'Submit') { return `<button class="btn-primary" id="submitBtn">${text}</button>`; }
 function loading() { return `<div class="loading">Processing…</div>`; }
 function resultPanel(html, isError = false) { return `<div class="result ${isError ? 'error' : 'success'}">${html}</div>`; }
 
-// ✅ Rich error panel showing Garena's actual response
 function errorPanel(r, fallbackMsg = 'Failed') {
   let html = `<b>${r.error || fallbackMsg}</b>`;
   if (r.debug?.garena_response) {
@@ -193,7 +200,10 @@ const HANDLERS = {
 
   'bind-info': {
     render() {
-      modalBody.innerHTML = `${field('token', 'Access Token', 'text', 'Paste your access token')}${submitBtn('Check Bind Info')}<div id="output"></div>`;
+      modalBody.innerHTML = `
+        ${field('token', 'Access Token', 'text', 'Paste your access token', '🔒 Paste token only. Never enter your Garena password.')}
+        ${submitBtn('Check Bind Info')}
+        <div id="output"></div>`;
       document.getElementById('submitBtn').onclick = async () => {
         if (!validateInputs(['token'])) return;
         const token = document.getElementById('token').value.trim();
@@ -227,7 +237,9 @@ const HANDLERS = {
         const sb = document.getElementById('stepBody');
 
         if (step === 1) {
-          sb.innerHTML = `${field('token', 'Access Token', 'text', 'Paste your access token')}${submitBtn('Load Player Info')}`;
+          sb.innerHTML = `
+            ${field('token', 'Access Token', 'text', 'Paste your access token', '🔒 Paste token only. Never your Garena password.')}
+            ${submitBtn('Load Player Info')}`;
           document.getElementById('submitBtn').onclick = async () => {
             if (!validateInputs(['token'])) return;
             state.access_token = document.getElementById('token').value.trim();
@@ -240,7 +252,9 @@ const HANDLERS = {
             draw();
           };
         } else if (step === 2) {
-          sb.innerHTML = `${field('email', 'New Email', 'email', 'Enter new recovery email')}${submitBtn('Send OTP')}`;
+          sb.innerHTML = `
+            ${field('email', 'New Email', 'email', 'Enter new recovery email', '📧 This email receives the OTP verification code.')}
+            ${submitBtn('Send OTP')}`;
           document.getElementById('submitBtn').onclick = async () => {
             if (!validateInputs(['email'])) return;
             state.email = document.getElementById('email').value.trim();
@@ -252,7 +266,9 @@ const HANDLERS = {
             draw();
           };
         } else if (step === 3) {
-          sb.innerHTML = `${field('otp', 'OTP Code (from email)', 'text', '6-digit code')}${submitBtn('Verify OTP')}`;
+          sb.innerHTML = `
+            ${field('otp', 'OTP Code (from email)', 'text', '6-digit code', '📬 Check the new email inbox for the 6-digit code.')}
+            ${submitBtn('Verify OTP')}`;
           document.getElementById('submitBtn').onclick = async () => {
             if (!validateInputs(['otp'])) return;
             const otp = document.getElementById('otp').value.trim();
@@ -266,7 +282,9 @@ const HANDLERS = {
             draw();
           };
         } else {
-          sb.innerHTML = `${field('code', 'Security Code (6 digits)', 'password', 'Set your security code')}${submitBtn('Complete Bind')}`;
+          sb.innerHTML = `
+            ${field('code', 'Security Code (6 digits)', 'text', 'Set your security code', '🔒 In-game security code. Never share outside this tool.')}
+            ${submitBtn('Complete Bind')}`;
           document.getElementById('submitBtn').onclick = async () => {
             if (!validateInputs(['code'])) return;
             const code = document.getElementById('code').value.trim();
@@ -294,7 +312,9 @@ const HANDLERS = {
         const sb = document.getElementById('stepBody');
 
         if (step === 1) {
-          sb.innerHTML = `${field('token', 'Access Token', 'text', 'Paste your access token')}${submitBtn('Load Player Info')}`;
+          sb.innerHTML = `
+            ${field('token', 'Access Token', 'text', 'Paste your access token', '🔒 Paste token only. Never your Garena password.')}
+            ${submitBtn('Load Player Info')}`;
           document.getElementById('submitBtn').onclick = async () => {
             if (!validateInputs(['token'])) return;
             state.access_token = document.getElementById('token').value.trim();
@@ -307,7 +327,9 @@ const HANDLERS = {
             draw();
           };
         } else if (step === 2) {
-          sb.innerHTML = `${field('email', 'Bound Email', 'email', 'Enter bound email address')}${submitBtn('Send OTP')}`;
+          sb.innerHTML = `
+            ${field('email', 'Bound Email', 'email', 'Enter bound email address', '📧 The email currently linked to your account.')}
+            ${submitBtn('Send OTP')}`;
           document.getElementById('submitBtn').onclick = async () => {
             if (!validateInputs(['email'])) return;
             state.email = document.getElementById('email').value.trim();
@@ -319,7 +341,9 @@ const HANDLERS = {
             draw();
           };
         } else if (step === 3) {
-          sb.innerHTML = `${field('otp', 'OTP Code', 'text', 'From bound email')}${submitBtn('Verify Identity')}`;
+          sb.innerHTML = `
+            ${field('otp', 'OTP Code', 'text', 'From bound email', '📬 Check the bound email inbox.')}
+            ${submitBtn('Verify Identity')}`;
           document.getElementById('submitBtn').onclick = async () => {
             if (!validateInputs(['otp'])) return;
             const otp = document.getElementById('otp').value.trim();
@@ -359,7 +383,9 @@ const HANDLERS = {
         const sb = document.getElementById('stepBody');
 
         if (step === 1) {
-          sb.innerHTML = `${field('token', 'Access Token', 'text', 'Paste your access token')}${submitBtn('Load Player Info')}`;
+          sb.innerHTML = `
+            ${field('token', 'Access Token', 'text', 'Paste your access token', '🔒 Paste token only. Never your Garena password.')}
+            ${submitBtn('Load Player Info')}`;
           document.getElementById('submitBtn').onclick = async () => {
             if (!validateInputs(['token'])) return;
             state.access_token = document.getElementById('token').value.trim();
@@ -372,7 +398,9 @@ const HANDLERS = {
             draw();
           };
         } else if (step === 2) {
-          sb.innerHTML = `${field('email', 'Current Bound Email', 'email', 'Enter current email')}${submitBtn('Send OTP to Old Email')}`;
+          sb.innerHTML = `
+            ${field('email', 'Current Bound Email', 'email', 'Enter current email', '📧 The email currently attached to your account.')}
+            ${submitBtn('Send OTP to Old Email')}`;
           document.getElementById('submitBtn').onclick = async () => {
             if (!validateInputs(['email'])) return;
             state.old_email = document.getElementById('email').value.trim();
@@ -384,7 +412,9 @@ const HANDLERS = {
             draw();
           };
         } else if (step === 3) {
-          sb.innerHTML = `${field('otp', 'OTP from OLD email', 'text', '6-digit code')}${submitBtn('Verify Identity')}`;
+          sb.innerHTML = `
+            ${field('otp', 'OTP from OLD email', 'text', '6-digit code', '📬 Check the old email inbox.')}
+            ${submitBtn('Verify Identity')}`;
           document.getElementById('submitBtn').onclick = async () => {
             if (!validateInputs(['otp'])) return;
             const otp = document.getElementById('otp').value.trim();
@@ -398,7 +428,9 @@ const HANDLERS = {
             draw();
           };
         } else if (step === 4) {
-          sb.innerHTML = `${field('new_email', 'New Email', 'email', 'Enter new email')}${submitBtn('Send OTP to New Email')}`;
+          sb.innerHTML = `
+            ${field('new_email', 'New Email', 'email', 'Enter new email', '📧 The new email you want to bind.')}
+            ${submitBtn('Send OTP to New Email')}`;
           document.getElementById('submitBtn').onclick = async () => {
             if (!validateInputs(['new_email'])) return;
             state.new_email = document.getElementById('new_email').value.trim();
@@ -410,7 +442,9 @@ const HANDLERS = {
             draw();
           };
         } else if (step === 5) {
-          sb.innerHTML = `${field('otp_new', 'OTP from NEW email', 'text', '6-digit code')}${submitBtn('Verify New OTP')}`;
+          sb.innerHTML = `
+            ${field('otp_new', 'OTP from NEW email', 'text', '6-digit code', '📬 Check the new email inbox.')}
+            ${submitBtn('Verify New OTP')}`;
           document.getElementById('submitBtn').onclick = async () => {
             if (!validateInputs(['otp_new'])) return;
             const otp = document.getElementById('otp_new').value.trim();
@@ -439,7 +473,10 @@ const HANDLERS = {
 
   'cancel-bind': {
     render() {
-      modalBody.innerHTML = `${field('token','Access Token','text','Paste your access token')}${submitBtn('Cancel Pending Request')}<div id="output"></div>`;
+      modalBody.innerHTML = `
+        ${field('token', 'Access Token', 'text', 'Paste your access token', '🔒 Paste token only. Never your Garena password.')}
+        ${submitBtn('Cancel Pending Request')}
+        <div id="output"></div>`;
       document.getElementById('submitBtn').onclick = async () => {
         if (!validateInputs(['token'])) return;
         const token = document.getElementById('token').value.trim();
@@ -457,7 +494,10 @@ const HANDLERS = {
 
   'eat-token': {
     render() {
-      modalBody.innerHTML = `${field('eat','EAT Token or Full URL','text','Paste EAT token or URL')}${submitBtn('Convert to Access Token')}<div id="output"></div>`;
+      modalBody.innerHTML = `
+        ${field('eat', 'EAT Token or Full URL', 'text', 'Paste EAT token or URL', '🔒 From Garena\'s official token getter. Never a password.')}
+        ${submitBtn('Convert to Access Token')}
+        <div id="output"></div>`;
       document.getElementById('submitBtn').onclick = async () => {
         if (!validateInputs(['eat'])) return;
         let input = document.getElementById('eat').value.trim();
@@ -478,7 +518,10 @@ const HANDLERS = {
 
   'revoke-token': {
     render() {
-      modalBody.innerHTML = `${field('token','Access Token to Revoke','text','Paste token to revoke')}${submitBtn('Revoke Token')}<div id="output"></div>`;
+      modalBody.innerHTML = `
+        ${field('token', 'Access Token to Revoke', 'text', 'Paste token to revoke', '🔒 Paste token only. Never your Garena password.')}
+        ${submitBtn('Revoke Token')}
+        <div id="output"></div>`;
       document.getElementById('submitBtn').onclick = async () => {
         if (!validateInputs(['token'])) return;
         const token = document.getElementById('token').value.trim();
@@ -496,7 +539,10 @@ const HANDLERS = {
 
   'login-history': {
     render() {
-      modalBody.innerHTML = `${field('token','JWT Token','text','Use "Access → JWT" if needed')}${submitBtn('Fetch Login History')}<div id="output"></div>`;
+      modalBody.innerHTML = `
+        ${field('token', 'JWT Token', 'text', 'Use "Access → JWT" if needed', '🔒 Paste token only. Never your Garena password.')}
+        ${submitBtn('Fetch Login History')}
+        <div id="output"></div>`;
       document.getElementById('submitBtn').onclick = async () => {
         if (!validateInputs(['token'])) return;
         const token = document.getElementById('token').value.trim();
@@ -528,7 +574,10 @@ const HANDLERS = {
 
   'platform-info': {
     render() {
-      modalBody.innerHTML = `${field('token','Access Token','text','Paste your access token')}${submitBtn('Check Platforms')}<div id="output"></div>`;
+      modalBody.innerHTML = `
+        ${field('token', 'Access Token', 'text', 'Paste your access token', '🔒 Paste token only. Never your Garena password.')}
+        ${submitBtn('Check Platforms')}
+        <div id="output"></div>`;
       document.getElementById('submitBtn').onclick = async () => {
         if (!validateInputs(['token'])) return;
         const token = document.getElementById('token').value.trim();
@@ -548,7 +597,10 @@ const HANDLERS = {
 
   'to-jwt': {
     render() {
-      modalBody.innerHTML = `${field('token','Access Token','text','Paste your access token')}${submitBtn('Generate JWT')}<div id="output"></div>`;
+      modalBody.innerHTML = `
+        ${field('token', 'Access Token', 'text', 'Paste your access token', '🔒 Paste token only. Never your Garena password.')}
+        ${submitBtn('Generate JWT')}
+        <div id="output"></div>`;
       document.getElementById('submitBtn').onclick = async () => {
         if (!validateInputs(['token'])) return;
         const token = document.getElementById('token').value.trim();
